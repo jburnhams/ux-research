@@ -176,7 +176,21 @@ export function SystemPage() {
       </Row>
 
       <Row title="UndoBar">
-        <UndoBar inline pending={{ id: "demo", message: "Withdrew Dev Raman's 8 pieces from kiln 1.", commit: noop }} onUndo={noop} />
+        <UndoBar
+          inline
+          undoable={{
+            pending: {
+              id: "demo",
+              message: "Withdrew Dev Raman's 8 pieces from kiln 1.",
+              failure: "Dev Raman's 8 pieces are back in kiln 1: the withdrawal did not go through.",
+              commit: noop,
+            },
+            failed: null,
+            undo: noop,
+            retry: async () => undefined,
+            dismiss: noop,
+          }}
+        />
       </Row>
 
       <Row title="DataView">

@@ -4,6 +4,15 @@ All notable changes to this repository, grouped by day, newest first. Backfilled
 git history on 2026-11-02 and kept up to date with every change since (see
 [`CLAUDE.md`](./CLAUDE.md)).
 
+## 2026-12-02
+
+**Moved the worked example to strata-react 1.x, on Dependabot's branch for #66.** Jonathan chose to update the example rather than stay on 0.1.x; the bump alone failed the type check. `package.json` now asks for `^1.3.12` (the lockfile resolves 1.3.28) and keeps main's `react-router` 8.5.3 from #65.
+
+- `ui-library/examples/screens/booked.tsx`, `kiln-room.tsx`, `book-firing.tsx`: `Button asChild` is gone in 1.x, and `ButtonLink` needs a React Router this hash-routed example does not have, so links drawn as buttons are plain anchors with `buttonVariants` (the reason is in a comment in `book-firing.tsx`, whose link also needs the click event for its leave confirm).
+- `ui-library/examples/screens/kiln-room.tsx`: `useUndoable`'s 1.x API: rows are filtered with `isRemoved`, the hand-kept hidden set is gone, each removal has a `failure` sentence, and `UndoBar` takes `undoable`.
+- `ui-library/examples/screens/system.tsx`: the `UndoBar` row passes a whole `undoable`.
+- `ui-library/examples/renders/`: ten screenshots re-rendered; no console, overflow or font problems.
+
 ## 2026-11-27
 
 **Term requests are now issues in `jburnhams/taxonomies`, on branch `claude/project-thread-8dnulq`.** Jonathan chose GitHub issues there over a request file in this repo (taxonomies decision J27, 2026-11-27), so the inbox added earlier today is removed.
