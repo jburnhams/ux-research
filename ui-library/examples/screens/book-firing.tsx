@@ -5,7 +5,7 @@
 
 import * as React from "react";
 import { AsyncButton, useAsyncAction } from "strata-react";
-import { Button } from "strata-react";
+import { buttonVariants } from "strata-react";
 import { ChoiceGroup, Field, Input, NativeSelect, Textarea } from "strata-react";
 import { Booked } from "./booked";
 import { MAX_PIECES_PER_BOOKING, firingTypes, kilns, type FiringType, type KilnId } from "./sample-data";
@@ -173,11 +173,10 @@ export function BookFiring({ initial, showErrors = false }: { initial?: Partial<
 
         <div className="flex flex-wrap items-center gap-3 border-t border-border pt-6">
           <AsyncButton type="submit" variant="default" phase={phase} error={error} labels={{ idle: "Book firing", pending: "Booking…", done: "Booked", error: "Try again" }} />
-          <Button variant="ghost" asChild>
-            <a href="#kiln-room" onClick={confirmLeave}>
-              Back to the kiln room
-            </a>
-          </Button>
+          {/* Links drawn as buttons are plain anchors with buttonVariants: strata-react 1.x has no Button asChild, and ButtonLink needs a React Router this hash-routed example does not have. Here the click event also lets the confirm cancel the navigation. */}
+          <a href="#kiln-room" onClick={confirmLeave} className={buttonVariants({ variant: "ghost" })}>
+            Back to the kiln room
+          </a>
         </div>
       </form>
     </main>

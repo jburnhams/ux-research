@@ -7,7 +7,7 @@
 
 import * as React from "react";
 import { CalendarClock, Check, Flame, Layers, Thermometer, TriangleAlert, type LucideIcon } from "lucide-react";
-import { Button } from "strata-react";
+import { Button, buttonVariants } from "strata-react";
 import { DataTable, TableSkeleton, type Column } from "strata-react";
 import { DataView, EmptyState, type Load } from "strata-react";
 import { LineChart } from "strata-react";
@@ -41,33 +41,25 @@ const states: Record<KilnState, { tone: Tone; icon: LucideIcon; label: string }>
 };
 
 export function KilnRoom({ load }: { load: Load<Booking[]> }) {
-  // Rows always come from the latest load; local state only records which ones the person has
-  // withdrawn (hidden at once, committed after the undo window), so a refresh never goes stale.
-  const [hidden, setHidden] = React.useState<Set<string>>(new Set());
-  const { pending, schedule, undo } = useUndoable();
+  // Rows always come from the latest load; useUndoable records which ones the person has withdrawn
+  // (hidden at once, committed after the undo window), so a refresh never goes stale.
+  const undoable = useUndoable();
+  const { schedule, isRemoved } = undoable;
 
   const rows = load.status === "ready" ? load.data : [];
-  const visible = rows.filter((r) => !hidden.has(r.id));
+  const visible = rows.filter((r) => !isRemoved(r.id));
   const inKiln2 = visible.filter((r) => r.kiln === 2 && r.state === "cooling");
   const piecesInKiln2 = inKiln2.reduce((n, r) => n + r.pieces, 0);
   const now = readings[readings.length - 1];
   const safeAt = clock.format(minuteToDate(safeAtMin));
 
   const withdraw = (b: Booking) => {
-    setHidden((h) => new Set(h).add(b.id));
     schedule({
       id: b.id,
       message: `Withdrew ${b.member}'s ${b.pieces} pieces from kiln ${b.kiln}.`,
-      commit: () => undefined, // stands in for the withdraw request; the row stays hidden
+      failure: `${b.member}'s ${b.pieces} pieces are back in kiln ${b.kiln}: the withdrawal did not go through.`,
+      commit: () => undefined, // stands in for the withdraw request
     });
-  };
-  const undoWithdraw = () => {
-    if (pending) setHidden((h) => {
-      const next = new Set(h);
-      next.delete(pending.id);
-      return next;
-    });
-    undo();
   };
 
   const columns: Column<Booking>[] = [
@@ -115,9 +107,7 @@ export function KilnRoom({ load }: { load: Load<Booking[]> }) {
         title="Kiln room"
         scope={`${day.format(minuteToDate(NOW_MIN))}, updated ${clock.format(minuteToDate(now.x))}`}
         actions={
-          <Button variant="default" asChild>
-            <a href="#book">Book a firing</a>
-          </Button>
+          <a href="#book" className={buttonVariants({ variant: "default" })}>Book a firing</a>
         }
         finding={{
           text: (
@@ -194,9 +184,7 @@ export function KilnRoom({ load }: { load: Load<Booking[]> }) {
             <EmptyState
               title="All three kilns are cold"
               action={
-                <Button variant="default" asChild>
-                  <a href="#book">Book a firing</a>
-                </Button>
+                <a href="#book" className={buttonVariants({ variant: "default" })}>Book a firing</a>
               }
             >
               Nothing is booked in. Bookings for Friday's bisque close today at 17:00; glaze firings run on Tuesdays and
@@ -215,7 +203,7 @@ export function KilnRoom({ load }: { load: Load<Booking[]> }) {
         </DataView>
       </section>
 
-      <UndoBar pending={pending} onUndo={undoWithdraw} />
+      <UndoBar undoable={undoable} />
     </main>
   );
 }

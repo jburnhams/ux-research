@@ -4,7 +4,7 @@
 // the person's own pieces on the shelf with the clearance worked out. No confetti, no "Yay!".
 // Everything is derived from what was booked: the firing, the kiln and the studio's kiln facts.
 
-import { Button } from "strata-react";
+import { Button, buttonVariants } from "strata-react";
 import { Done } from "strata-react";
 import { celsius, integer } from "@/lib/format";
 import { SAFE_TO_OPEN_C, firingTypes, kiln2Tuesday, kilns, type FiringType, type KilnId, type Piece } from "./sample-data";
@@ -71,15 +71,11 @@ export function Booked({
         }
         actions={
           <>
-            <Button variant="default" asChild>
-              <a href="#kiln-room">Back to the kiln room</a>
-            </Button>
+            <a href="#kiln-room" className={buttonVariants({ variant: "default" })}>Back to the kiln room</a>
             {onBookMore ? (
               <Button onClick={onBookMore}>Book more pieces</Button>
             ) : (
-              <Button asChild>
-                <a href="#book">Book more pieces</a>
-              </Button>
+              <a href="#book" className={buttonVariants()}>Book more pieces</a>
             )}
           </>
         }
