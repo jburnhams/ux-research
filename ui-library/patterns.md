@@ -100,6 +100,21 @@ See it rendered: [light](./examples/renders/kiln-room-light-1440.png),
   the way the kiln controller is programmed, ramp and hold, with the safe-to-open band.
 - Label the values that answer the question on the chart itself; keep every reading in
   a table for screen readers.
+- **Measured values compared** (strata-react `BarList`, `HeatTable`, `Radar`, 2026-12-03):
+  bars start at zero and the length is the value over a shared maximum; the number is in
+  text on every row and cell, never only in the length or the tint; a value that is not
+  known is a hatched cell or a row with no bar, never a bar of zero; a tint is one hue, so
+  no red-to-green scale makes a judgement the data does not. A radar is for shares on one
+  0..1 scale, straight lines between axes (a curve invents values nobody measured), a dash
+  as well as a colour per series, and the same numbers in a table beside it.
+- **Placements and flows** (`Landscape`, `FlowDiagram`, `SequenceDiagram`): an ordinal
+  survey is cells with counts, not dots at coordinates (nothing to overlap, and the count
+  stays true when the names do not fit); the cell the sentence is about is marked in
+  words. In a flow, edges are routed round other steps and off each other, labels sit
+  where they cover neither, failure paths are dashed, and every step is a real button with
+  its status as a word. In a sequence, time runs only downward, requests are solid and
+  replies dashed, and the steps are generated as an ordered list so the description cannot
+  drift from the picture.
 - Categorical palettes come from `palette.mjs` (`--chart-1…5`), which checks
   separation for colour-blind readers; equal-lightness "harmonious" palettes fail that
   check (worst-pair ΔE 0.4–2.6, `../ux-colour-science.md` §5).
