@@ -4,6 +4,14 @@ All notable changes to this repository, grouped by day, newest first. Backfilled
 git history on 2026-11-02 and kept up to date with every change since (see
 [`CLAUDE.md`](./CLAUDE.md)).
 
+## 2026-12-03
+
+**Wrote the chart and diagram rules from strata-react's eight-issue batch back into the patterns, on branch `claude/project-thread-2eoqdr`.** strata-react built `BarList`, `HeatTable`, `Radar`, `SequenceDiagram`, `FlowDiagram` and `Landscape` (issues #465 to #469) and settled rules the research did not yet state; no other source was read.
+
+- `ui-library/patterns.md` §5 (Charts): two new bullets, one for measured values compared (bars from zero, number always in text, missing as a mark not a zero, one-hue tint, radar of shares with straight lines and a dash per series) and one for placements and flows (ordinal cells with counts, routed edges and clear labels, dashed failure paths, generated sequence description). These come from the strata-react implementation and its screenshots, not from an outside study, so they are design decisions, not measured findings.
+- Checked and not changed: `ui-library/compare-and-decide.md` already covers heatmaps for image difference only; it does not conflict.
+- Glossary: no new term needed; the words used (screen, surface, finding) are the glossary's. Did not run `term.py changes` (no network access to the taxonomies tool was tried this pass).
+
 ## 2026-12-02
 
 **Moved the worked example to strata-react 1.x, on Dependabot's branch for #66.** Jonathan chose to update the example rather than stay on 0.1.x; the bump alone failed the type check. `package.json` now asks for `^1.3.12` (the lockfile resolves 1.3.28) and keeps main's `react-router` 8.5.3 from #65.
