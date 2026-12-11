@@ -10,7 +10,7 @@ git history on 2026-11-02 and kept up to date with every change since (see
 
 - `ui-library/components.md` §3.33 (after the speech bullet): one bullet for a story a child listens to (a word lit for its length by the audio's clock, replay and stop points counted, a gap as a sound icon and never a blank, hidden text kept for a screen reader, word tiles as wide as the word, a name said on pick-up without saying it twice for a mouse click, a badge as a tick and a word on a tile that can still be chosen, and which of the eight asks needed no component). These are design decisions from the implementation, not measured findings.
 - Glossary: no new term needed. Did not run `term.py changes` (no network access to the taxonomies tool was tried this pass).
-- `node --test ux-design/tests/*.test.mjs` was not run: nothing in `ux-design/` or `ui-library/examples/` changed.
+- `node --test ux-design/tests/*.test.mjs`: 7 tests, 7 passed (run because `ui-library/` changed; the change is prose only, so `npm run check` and `npm run render` in the example were not needed).
 
 ## 2026-12-03
 
