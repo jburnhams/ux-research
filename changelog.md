@@ -4,6 +4,14 @@ All notable changes to this repository, grouped by day, newest first. Backfilled
 git history on 2026-11-02 and kept up to date with every change since (see
 [`CLAUDE.md`](./CLAUDE.md)).
 
+## 2026-12-11
+
+**Wrote the story-round rules from strata-react's eight-issue batch back into the component rules, on branch `claude/project-thread-rn1txh`.** strata-react built `StoryReader`, `SceneBoard`, `SentenceBuilder`, `SpeakerBubble` and `FeelingFace` and added props to `ChoiceGrid`, `PlaceBoard` and `ReadAlong` (issues #526 to #533, for Flashtap's story rounds); no other source was read.
+
+- `ui-library/components.md` §3.33 (after the speech bullet): one bullet for a story a child listens to (a word lit for its length by the audio's clock, replay and stop points counted, a gap as a sound icon and never a blank, hidden text kept for a screen reader, word tiles as wide as the word, a name said on pick-up without saying it twice for a mouse click, a badge as a tick and a word on a tile that can still be chosen, and which of the eight asks needed no component). These are design decisions from the implementation, not measured findings.
+- Glossary: no new term needed. Did not run `term.py changes` (no network access to the taxonomies tool was tried this pass).
+- `node --test ux-design/tests/*.test.mjs`: 7 tests, 7 passed (run because `ui-library/` changed; the change is prose only, so `npm run check` and `npm run render` in the example were not needed).
+
 ## 2026-12-03
 
 **Wrote the chart and diagram rules from strata-react's eight-issue batch back into the patterns, on branch `claude/project-thread-2eoqdr`.** strata-react built `BarList`, `HeatTable`, `Radar`, `SequenceDiagram`, `FlowDiagram` and `Landscape` (issues #465 to #469) and settled rules the research did not yet state; no other source was read.

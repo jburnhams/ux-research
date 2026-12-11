@@ -1093,6 +1093,18 @@ Findings from strata-stills (a photo browser, a job queue) and strata-scan (stra
   said. Where the browser has no speech, or the person has turned it off, the button is not drawn: a dead control is
   worse than none. The button's name is the sentence ("Say: Which one is the cat?"), so the name, the tip and the sound
   cannot drift. Muting is the app's setting, like reduced motion (strata-react issue #299).
+- **A story a child listens to: the audio's clock lights the word, nothing is blank, a name is said when the piece is
+  picked up.** The spoken word is lit for the length of that word and off in the gap between two, a pause freezes the
+  light where it was, and a sentence is a unit that can be replayed alone, stopped after (a prediction) and counted
+  (replays are recorded apart from the first answer, and listening to the end counts as taking part). A word left out
+  is a box with a sound icon, never a blank line a child who cannot read would not know to fill; text can be hidden for a
+  listening round (bars the length of each word) while the words stay in the page for a screen reader. A tile of a word
+  is as wide as the word, and a slot as wide as the longest, so a filled slot pushes nothing. A name is said when a piece
+  is picked up by touch or keys, and when a mouse or pen comes over it, but not twice for one mouse click. A badge ("Heard")
+  is a tick and a word on a tile that can still be chosen, not a closed state. Not built as components of their own
+  because an existing part already was them: a story picker is a choice grid with a badge, a panel strip a choice grid
+  (display) or a placing board (order), "tap a word" and a gap are modes of the run read along (strata-react issues #526
+  to #533; the reasons are in each file's opening comment, no outside study).
 - **Behind a reverse proxy the app reads where it is from the page, once.** The server gives every page a relative base
   URL; the app is built with relative asset paths, reads its mount path from that base element (empty where there is none,
   never guessed from the current route) and puts it in front of every root-relative `fetch`, picture and download link.
