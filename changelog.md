@@ -6,6 +6,12 @@ git history on 2026-11-02 and kept up to date with every change since (see
 
 ## 2026-12-11
 
+**Wrote the rules for rounds a child answers by doing (join, sort, route, count, tap in time, say, blend) into the component rules, on branch `claude/project-thread-rn1txh`.** strata-react built ten more story-round components (#534 to #543: `PictureCard`, `MatchPairs`, `SortBins`, `RouteBoard`, `SceneStage`, `SceneScrubber`, `ListenTap`, `CountObjects`, `SayItBack`, `WordBlend`) and took the pick-up-and-place gesture out as `usePickPlace`; the rules that held across them were not written down here.
+
+- `ui-library/components.md` §3.33 (after the story bullet): one bullet for the common gesture, app-owned answer state, judging that names what is wrong and not where it goes, joined pairs by number, bins with counts in their names, marks by shape as well as colour, the counted-thing ring and number, the fair-timing fallback, never blocking on a microphone or recogniser, the forgiven first stray tap, a word cut into its sounds, and motion as a state first with a live description.
+- `node --test ux-design/tests/*.test.mjs`: ran, 7 of 7 passed.
+- Glossary: ran `term.py changes ux --since 2026-11-27`; the one change (2026-11-30, `mode` is now "screen mode", with three other renames) touches no word in this entry. No term requests made.
+
 **Wrote the story-round rules from strata-react's eight-issue batch back into the component rules, on branch `claude/project-thread-rn1txh`.** strata-react built `StoryReader`, `SceneBoard`, `SentenceBuilder`, `SpeakerBubble` and `FeelingFace` and added props to `ChoiceGrid`, `PlaceBoard` and `ReadAlong` (issues #526 to #533, for Flashtap's story rounds); no other source was read.
 
 - `ui-library/components.md` §3.33 (after the speech bullet): one bullet for a story a child listens to (a word lit for its length by the audio's clock, replay and stop points counted, a gap as a sound icon and never a blank, hidden text kept for a screen reader, word tiles as wide as the word, a name said on pick-up without saying it twice for a mouse click, a badge as a tick and a word on a tile that can still be chosen, and which of the eight asks needed no component). These are design decisions from the implementation, not measured findings.

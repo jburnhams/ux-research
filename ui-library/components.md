@@ -1105,6 +1105,20 @@ Findings from strata-stills (a photo browser, a job queue) and strata-scan (stra
   because an existing part already was them: a story picker is a choice grid with a badge, a panel strip a choice grid
   (display) or a placing board (order), "tap a word" and a gap are modes of the run read along (strata-react issues #526
   to #533; the reasons are in each file's opening comment, no outside study).
+- **A round a child answers by doing: join, sort, route, count, tap in time, say, blend.** One gesture across the boards: tap
+  a thing to pick it up and tap a place to put it there (either side first when both are cards), or drag it; the keyboard
+  walks the things and, with one held, the places; a thing that is held says so in words, not only a ring. The app owns the
+  answer's state (pairs, placement, route, order of counts) and the board only reports, so a half-done round can be
+  restored and the board never knows the key; a judging function names what is wrong and never where it goes, so a hint does
+  not give the answer. A joined pair carries the same number on both cards, not a line across a phone; a bin is a named
+  group with its count in its name (the number drawn is optional, off for early counting); a right or wrong picture is
+  marked with a tick or a cross and its word ("Right", "Not this one") as well as a colour; a count is a ring and a number on each thing, the order reported, a
+  double tap undone. Timing is unfair to some children and devices, so a tap-when-you-hear round has a word-by-word Yes and
+  No form with the same result, and a speaking round never blocks on the microphone or the recogniser: a grown-up marks it.
+  The first stray tap is forgiven, a near-miss gets one more try and then counts as a miss. A word to read is cut into
+  its sounds (a digraph is one box, a tricky word is dashed and not blended). Motion that acts out a story is a state
+  first, a jump to it under reduced motion, and a live description in words (strata-react issues #534 to #543; the reasons
+  are in each file's opening comment, no outside study).
 - **Behind a reverse proxy the app reads where it is from the page, once.** The server gives every page a relative base
   URL; the app is built with relative asset paths, reads its mount path from that base element (empty where there is none,
   never guessed from the current route) and puts it in front of every root-relative `fetch`, picture and download link.
