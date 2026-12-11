@@ -10,7 +10,7 @@ git history on 2026-11-02 and kept up to date with every change since (see
 
 - `ui-library/components.md` §3.33 (after the story bullet): one bullet for the common gesture, app-owned answer state, judging that names what is wrong and not where it goes, joined pairs by number, bins with counts in their names, marks by shape as well as colour, the counted-thing ring and number, the fair-timing fallback, never blocking on a microphone or recogniser, the forgiven first stray tap, a word cut into its sounds, and motion as a state first with a live description.
 - `node --test ux-design/tests/*.test.mjs`: ran, 7 of 7 passed.
-- Glossary: no new term needed; `term.py changes` was not run this pass.
+- Glossary: ran `term.py changes ux --since 2026-11-27`; the one change (2026-11-30, `mode` is now "screen mode", with three other renames) touches no word in this entry. No term requests made.
 
 **Wrote the story-round rules from strata-react's eight-issue batch back into the component rules, on branch `claude/project-thread-rn1txh`.** strata-react built `StoryReader`, `SceneBoard`, `SentenceBuilder`, `SpeakerBubble` and `FeelingFace` and added props to `ChoiceGrid`, `PlaceBoard` and `ReadAlong` (issues #526 to #533, for Flashtap's story rounds); no other source was read.
 

@@ -1112,7 +1112,7 @@ Findings from strata-stills (a photo browser, a job queue) and strata-scan (stra
   restored and the board never knows the key; a judging function names what is wrong and never where it goes, so a hint does
   not give the answer. A joined pair carries the same number on both cards, not a line across a phone; a bin is a named
   group with its count in its name (the number drawn is optional, off for early counting); a right or wrong picture is
-  marked with a tick or a cross as well as a colour; a count is a ring and a number on each thing, the order reported, a
+  marked with a tick or a cross and its word ("Right", "Not this one") as well as a colour; a count is a ring and a number on each thing, the order reported, a
   double tap undone. Timing is unfair to some children and devices, so a tap-when-you-hear round has a word-by-word Yes and
   No form with the same result, and a speaking round never blocks on the microphone or the recogniser: a grown-up marks it.
   The first stray tap is forgiven, a near-miss gets one more try and then counts as a miss. A word to read is cut into
