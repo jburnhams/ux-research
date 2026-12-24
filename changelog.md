@@ -4,6 +4,13 @@ All notable changes to this repository, grouped by day, newest first. Backfilled
 git history on 2026-11-02 and kept up to date with every change since (see
 [`CLAUDE.md`](./CLAUDE.md)).
 
+## 2026-12-24 (dependency age)
+
+**Third-party releases wait 48 hours before we take them** (branch `claude/project-thread-h713dv`)
+Asked: drop the ask-first rule for version updates, and hold third-party releases for 48 hours, enforced in code.
+
+- `.github/dependabot.yml`, `CLAUDE.md`, `ui-library/examples/.npmrc` (**new**): uv `exclude-newer`, npm `min-release-age` and Dependabot `cooldown` where the repo uses them, and the written rule updated to match.
+
 ## 2026-12-11
 
 **Wrote the rules for rounds a child answers by doing (join, sort, route, count, tap in time, say, blend) into the component rules, on branch `claude/project-thread-rn1txh`.** strata-react built ten more story-round components (#534 to #543: `PictureCard`, `MatchPairs`, `SortBins`, `RouteBoard`, `SceneStage`, `SceneScrubber`, `ListenTap`, `CountObjects`, `SayItBack`, `WordBlend`) and took the pick-up-and-place gesture out as `usePickPlace`; the rules that held across them were not written down here.

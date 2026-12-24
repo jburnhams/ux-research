@@ -80,8 +80,12 @@ is critically important, not a courtesy. Applies to `dependencies`, `peerDepende
 `devDependencies` in strata-react, the examples, the template and any app built on them. Do not
 install one to try it and leave it in; spike it on a scratch branch, and put the options to him
 (what it replaces, what it costs in size and styling fit, what else could do the job) before
-adopting it. The same goes for pinning a major version. Where a rule here or in strata-react
+adopting it. Where a rule here or in strata-react
 names a library (for example the primitives layer), that choice was his and is changed only by him.
+
+## Dependencies: stay current
+
+**Updating needs no permission: stay current, major versions included.** A third-party release must be 48 hours old before we take it, in case it was hijacked; our own packages are exempt. `[tool.uv]` `exclude-newer`, `.npmrc` `min-release-age` and the Dependabot `cooldown` enforce this where the repo has them. Override it only with the owner's permission, per package, with a comment saying why (`exclude-newer-package` in `pyproject.toml`; `min-release-age-exclude[]` in `.npmrc`). Dependabot security updates skip the cooldown, and one can fail on a fix younger than 48 hours: that needs the same override.
 
 ## Primitives: React Aria first
 
