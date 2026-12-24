@@ -9,7 +9,7 @@ git history on 2026-11-02 and kept up to date with every change since (see
 **Third-party releases wait 48 hours before we take them** (branch `claude/project-thread-h713dv`)
 Asked: drop the ask-first rule for version updates, and hold third-party releases for 48 hours, enforced in code.
 
-- `.github/dependabot.yml`, `CLAUDE.md`, `ui-library/examples/.npmrc` (**new**): uv `exclude-newer`, npm `min-release-age` and Dependabot `cooldown` where the repo uses them, and the written rule updated to match.
+- `.github/dependabot.yml`, `CLAUDE.md`, `ui-library/examples/.npmrc` (**new**): npm `min-release-age`, Dependabot `cooldown` and the written rule.
 
 ## 2026-12-11
 
