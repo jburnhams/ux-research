@@ -12,7 +12,7 @@
     "check": "npm run typecheck && npm run css && npm run lint"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/archivo": "^6.0.0",
     "@fontsource-variable/public-sans": "^5.3.1",
     "@tanstack/react-query": "^5.108.9",
     "lucide-react": "^1.95.0",
